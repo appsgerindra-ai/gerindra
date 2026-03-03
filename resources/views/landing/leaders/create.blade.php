@@ -1,0 +1,79 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah Pimpinan')
+
+@section('content')
+    <div class="page-header">
+        <div class="page-header-left">
+            <div>
+                <h1>Tambah Pimpinan</h1>
+                <p>Tambahkan data pengurus DPD, DPC, atau Sayap Partai.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card animate-fade-in">
+        <div class="card-body">
+            <form action="{{ route('landing-leaders.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                
+                <div class="grid-2">
+                    <div>
+                        <div class="form-group">
+                            <label class="form-label">Nama Lengkap <span class="required">*</span></label>
+                            <input type="text" name="name" class="form-input" required value="{{ old('name') }}" placeholder="Contoh: Danang Wicaksana Sulistya">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Jabatan <span class="required">*</span></label>
+                            <input type="text" name="position" class="form-input" required value="{{ old('position') }}" placeholder="Contoh: Ketua DPD">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tipe Organisasi <span class="required">*</span></label>
+                            <select name="type" class="form-input" required>
+                                <option value="dpd" selected>DPD (Provinsi)</option>
+                                <option value="dpc">DPC (Kabupaten/Kota)</option>
+                                <option value="wing">Sayap Partai</option>
+                            </select>
+                        </div>
+
+                         <div class="form-group">
+                            <label class="form-label">Urutan Tampil</label>
+                            <input type="number" name="order" class="form-input" value="0">
+                            <div class="form-hint">Semakin kecil angkanya, semakin awal ditampilkan.</div>
+                        </div>
+                    </div>
+
+                    <div>
+                         <div class="form-group">
+                            <label class="form-label">Foto Profil</label>
+                            <input type="file" name="image" class="form-input" accept="image/*">
+                            <div class="form-hint">Format: JPG, PNG, WEBP. Maksimal 2MB. Disarankan rasio 1:1 (persegi).</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Bio Singkat</label>
+                            <textarea name="bio" class="form-input" rows="4">{{ old('bio') }}</textarea>
+                        </div>
+                        
+                         <div class="form-group">
+                            <label class="form-label">Status</label>
+                            <select name="is_active" class="form-input">
+                                <option value="1" selected>Aktif</option>
+                                <option value="0">Nonaktif</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 30px;">
+                    <a href="{{ route('landing-leaders.index') }}" class="btn btn-secondary">Batal</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i data-lucide="save"></i> Simpan Data
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+@endsection
